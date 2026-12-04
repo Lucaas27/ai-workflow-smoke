@@ -1,0 +1,1 @@
+{"name":"workflow-smoke","private":true,"type":"module","scripts":{"test":"node --test"}}

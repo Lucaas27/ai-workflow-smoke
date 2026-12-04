@@ -1,0 +1,32 @@
+Minimal workflow setup — 4 December 2026
+
+This directory is disposable and has no Git remote. Existing repositories, global settings and Paseo/VPS were not changed.
+
+Use ORCHESTRATOR.txt as the starting prompt in a project chat. It is not installed globally. BACKLOG.txt is the single local backlog until GitHub Issues becomes available.
+
+Verified locally:
+- Claude Code 2.1.333 installed. Bounded no-tools worker probe returned is_error=true, Not logged in; no model tokens used. Check is_error, not subtype alone.
+- OpenCode 1.18.31 installed; auth inspection failed opening its log file in this environment. Authentication unknown.
+- Copilot executable not found on PATH.
+- GitHub CLI reported an invalid token in this environment. Recheck in your normal Terminal before replacing credentials.
+- npm test passes (one test). No external worker wrote code.
+
+Next steps in your normal Mac Terminal:
+1. Run claude auth status and gh auth status. If still unauthenticated, run claude auth login and gh auth login --hostname github.com --web. Complete sign-in yourself; never paste credentials in chat.
+2. Return to this chat to rerun the bounded worker smoke test, then test a worker edit and independent verification.
+3. Select a new disposable GitHub repository name and visibility. Public Pages exposes the fixture publicly; private-repository Pages availability depends on your plan. No repository has been created or published.
+4. Push only this fixture to that new repository. In Settings > Pages choose GitHub Actions. The prepared workflow runs tests before deployment; pull requests test without deployment. CI execution has not been verified remotely.
+5. In GitHub notification settings enable Actions notifications for all results, not failures only. In GitHub Mobile enable workflow push notifications and iOS notification permission. Trigger the workflow yourself and confirm receipt on the phone. Notification delivery remains unverified.
+6. Verify the deployed page before marking the final backlog item done.
+
+Local unattended workers require an awake Mac and live host process. Native turn limits do not impose wall-clock deadlines. The orchestrator must enforce the deadline; this folder does not install a background service or custom scheduler. CI runs independently once pushed. GitHub Mobile cannot report a local failure before a workflow is triggered.
+
+References checked:
+https://code.claude.com/docs/en/cli-reference
+https://opencode.ai/docs/permissions/
+https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/use-autopilot-mode
+https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-github-actions-notifications
+https://github.blog/changelog/2023-01-17-push-notifications-for-actions-on-mobile/
+
+Follow-up verification: Existing Claude and GitHub logins work when this session has normal Mac keychain access. No login replacement needed. Claude no-tools probe passed; a second bounded worker edited the disposable HTML in three turns with no permission denials. Orchestrator inspected the resulting HTML and reran npm test successfully. Deployment and phone notification remain unverified.

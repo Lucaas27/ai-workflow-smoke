@@ -1,0 +1,3 @@
+DONE — Create isolated static fixture; acceptance: npm test passes locally.
+DONE — Temporary Claude worker edited the fixture; orchestrator inspected HTML and reran tests.
+BLOCKED — Publish disposable GitHub Pages smoke test; acceptance: CI passes, page URL responds and GitHub Mobile receives completion. Requires repository visibility/name and Pages activation; GitHub login verified.
