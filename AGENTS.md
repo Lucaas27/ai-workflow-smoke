@@ -2,7 +2,7 @@
 
 Static page: public/index.html. Node 24 runs the tests; no packages or env files are required. Validate with `npm test` (also `factory/checks.sh`).
 Serve a worktree with `/opt/homebrew/bin/python3.13 -m http.server <port> --directory public`.
-For visual checks the factory agents require agent-browser; it is not installed yet. Report that blocker rather than claiming visual verification.
+For visual checks use agent-browser (installed on this Mac with its Chrome dependency). Run `agent-browser skills get core` first and use a distinct session per job/reviewer. Other machines need their own installation.
 
 ## Software factory
 
